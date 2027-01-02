@@ -1,9 +1,9 @@
 import { createServer, type IncomingMessage } from 'node:http'
 import {
   type PingCrab,
-  SendableWebhookParseError,
-  SendableWebhookSignatureError,
-  type SendableWebhookParsedEvent,
+  PingCrabWebhookParseError,
+  PingCrabWebhookSignatureError,
+  type PingCrabWebhookParsedEvent,
 } from '@pingcrab/sdk'
 
 const MAX_BODY_BYTES = 1024 * 1024
@@ -22,7 +22,7 @@ const readBody = async (request: IncomingMessage) => {
 
 export const createWebhookServer = (
   pingcrab: PingCrab,
-  onEvent: (event: SendableWebhookParsedEvent) => unknown,
+  onEvent: (event: PingCrabWebhookParsedEvent) => unknown,
 ) =>
   createServer(async (request, response) => {
     const end = (status: number) => response.writeHead(status).end()
@@ -36,9 +36,9 @@ export const createWebhookServer = (
       end(200)
       void onEvent(event)
     } catch (error) {
-      if (error instanceof SendableWebhookSignatureError) return end(401)
+      if (error instanceof PingCrabWebhookSignatureError) return end(401)
       // Signed by PingCrab but not an event this SDK knows, such as `webhook.test`.
-      if (error instanceof SendableWebhookParseError) {
+      if (error instanceof PingCrabWebhookParseError) {
         console.log(`ignored: ${error.message}`)
         return end(200)
       }

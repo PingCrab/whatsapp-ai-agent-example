@@ -1,4 +1,4 @@
-import type { PingCrab, SendableWebhookParsedEvent } from '@pingcrab/sdk'
+import type { PingCrab, PingCrabWebhookParsedEvent } from '@pingcrab/sdk'
 import type { ChatTurn, Model } from './model.ts'
 
 const HOUR_MS = 60 * 60 * 1000
@@ -16,7 +16,7 @@ export type IncomingText = { id: string; chatId: string; text: string }
  * else sent to this number. Everything else returns why it was skipped.
  */
 export const readIncomingText = (
-  event: SendableWebhookParsedEvent,
+  event: PingCrabWebhookParsedEvent,
   now = Date.now(),
 ): IncomingText | { skip: string } => {
   // `message-personal.received` carries the same message, so one type is enough.
@@ -83,7 +83,7 @@ export const createAgent = (options: {
   }
 
   /** Resolves when the message is handled. Never rejects. */
-  return (event: SendableWebhookParsedEvent): Promise<void> => {
+  return (event: PingCrabWebhookParsedEvent): Promise<void> => {
     const message = readIncomingText(event)
     if ('skip' in message) {
       log(`skip: ${message.skip}`)
