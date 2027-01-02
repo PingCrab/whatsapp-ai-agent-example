@@ -12,7 +12,7 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@pingcrab/sdk": "^0.2.0"
+    "@pingcrab/sdk": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
